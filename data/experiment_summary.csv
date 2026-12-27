@@ -1,0 +1,4 @@
+experiment,date,samples,duration_s,mean_m_s2,median_m_s2,peak_m_s2,peak_time_s,peak_standard_g,source_type
+F-001A,2026-12-27,2376,23.8100,9.7887,9.7887,9.8144,7.5182,1.0008,phyphox Excel exported as CSV
+F-001B,2026-12-27,4354,43.6422,11.6843,9.8131,102.9225,41.5650,10.4952,phyphox ZIP Raw Data.csv
+F-001C,2026-12-27,4926,49.3937,15.1667,9.8656,346.8788,8.8442,35.3718,phyphox ZIP Raw Data.csv
