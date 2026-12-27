@@ -109,3 +109,39 @@ By the end of this project, I want to be able to explain:
 - How filtering improves measurements
 - How orientation feedback can be used by a controller
 - How these ideas relate to robots and multicopters
+
+---
+
+## Project Flight — Prometheus sensor experiments (27 December 2026)
+
+The project name remains **Project Flight**. The existing **Flight-Control-Lab** repository contains the educational flight-control development work.
+
+### What has actually been tested
+
+- Arduino Uno Blink: successfully uploaded and executed on **6 October 2026**.
+- Windows Python programming environment: the initial script executed successfully on **27 December 2026**.
+- iPhone 17 Pro accelerometer: three phyphox recordings analysed in Python on **27 December 2026**.
+
+**Do not confuse these verified results with a tested flight controller.** The MPU6050 reader in this repository remains **prepared, not hardware-verified**; there is no demonstrated flight or physical PID stabilisation.
+
+### Experiments and code
+
+- [F-001A/B/C: measurements, analysis and limitations](docs/experiments-2026-12-27.md)
+- [Aggregate results CSV](data/experiment_summary.csv)
+- [Reusable CSV/ZIP acceleration analyzer](python/analyze_acceleration.py)
+- [Original gravity experiment script](python/gravity.py)
+- [Original motion experiment script](python/prometheus_motion_analysis.py)
+- [Python setup and instructions](python/README.md)
+- [Next milestones and verification criteria](docs/next-milestones.md)
+
+For example, using an original phyphox ZIP export saved on your laptop:
+
+~~~powershell
+py -m pip install -r python/requirements.txt
+py python/analyze_acceleration.py "my-phyphox-export.zip" --output results
+py -m unittest discover -s python -p "test_*.py" -v
+~~~
+
+The analysis creates a JSON summary and PNG graph. The raw smartphone recordings and device metadata have deliberately **not** been published in this public repository; only non-identifying aggregate results are committed.
+
+**Scientific caution:** Short peaks in accelerometer magnitude, however large, do not establish a human g-load, an impact mechanism or an aircraft's performance. Never try to reproduce peaks by striking or dropping a phone.
